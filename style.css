@@ -1,0 +1,278 @@
+
+/* HERO ROULETTE */
+/* Global Styles */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #101014;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* Header */
+
+header {
+    background-color: #18181f;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 2px solid #a855f7;
+}
+
+header h1 {
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+header span {
+    color: #a855f7;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background-color: #24242e;
+    color: white;
+    border: 1px solid #393945;
+    border-radius: 8px;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+nav button:hover,
+nav button.active {
+    background-color: #a855f7;
+    border-color: #a855f7;
+}
+
+/* Main Content */
+
+header p {
+    color: #aaaaaa;
+    margin-top: 10px;
+}
+
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+section {
+    background-color: #18181f;
+    border: 1px solid #393945;
+    border-radius: 15px;
+    padding: 50px 25px;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+section p {
+    color: #aaaaaa;
+    margin-bottom: 30px;
+}
+
+/* Generate Button */
+
+.generate {
+    background-color: #a855f7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.generate:hover {
+    background-color: #9333ea;
+    transform: scale(1.05);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #777777;
+    padding: 30px;
+    font-size: 14px;
+}
+
+
+/* Roulette Results */
+
+.result-box {
+    background-color: #101014;
+    border: 2px solid #a855f7;
+    border-radius: 12px;
+    padding: 35px 20px;
+    margin: 30px auto;
+    max-width: 600px;
+    min-height: 150px;
+}
+
+.result-box h3 {
+    color: #a855f7;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.result-box p {
+    color: #cccccc;
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+
+/* Blessing and Curse */
+
+.result-box h4 {
+    color: #888888;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.curse-box {
+    border-color: #ef4444;
+}
+
+.curse-box h3 {
+    color: #ef4444;
+}
+
+
+/* Hero Match Quiz */
+
+.progress-bar {
+    background-color: #30303a;
+    height: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 25px 0;
+}
+
+#quiz-progress {
+    background-color: #a855f7;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s;
+}
+
+#question-number {
+    color: #a855f7;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+#question-text {
+    font-size: 26px;
+    margin-bottom: 30px;
+}
+
+.answer-button {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    margin: 12px auto;
+    padding: 18px;
+    background-color: #24242e;
+    color: white;
+    border: 1px solid #393945;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.answer-button:hover {
+    background-color: #9333ea;
+    border-color: #a855f7;
+}
+
+.hero-result {
+    background-color: #101014;
+    border: 1px solid #a855f7;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px auto;
+}
+
+.hero-result h3 {
+    color: #a855f7;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.match-percent {
+    color: #4ade80;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+/* Roulette Reveal Animation */
+
+@keyframes reveal {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 transparent;
+    }
+
+    40% {
+        transform: scale(1.04);
+        box-shadow: 0 0 35px #a855f7;
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px #a855f7;
+    }
+}
+
+.reveal {
+    animation: reveal 0.6s ease-out forwards;
+}
+
+@keyframes curseReveal {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 transparent;
+    }
+
+    40% {
+        transform: scale(1.04);
+        box-shadow: 0 0 35px #ef4444;
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px #ef4444;
+    }
+}
+
+.curse-box.reveal {
+    animation: curseReveal 0.6s ease-out forwards;
+}
+

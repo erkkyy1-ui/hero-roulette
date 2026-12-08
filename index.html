@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero Roulette</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>HERO<span>ROULETTE</span></h1>
+        <p>Every hero has an origin.</p>
+    </header>
+
+   
+<nav>
+    <button class="active" onclick="showTab('hero-match', this)">Hero Match</button>
+    <button onclick="showTab('power-roulette', this)">Power Roulette</button>
+    <button onclick="showTab('blessing-curse', this)">Blessing & Curse</button>
+</nav>
+
+<main>
+
+<section id="power-roulette" hidden>
+    <h2>Power Roulette</h2>
+    <p>Leave your abilities up to fate.</p>
+
+    <div class="result-box">
+        <h3 id="power-name">???</h3>
+        <p id="power-description">Your power awaits.</p>
+    </div>
+
+    <button class="generate" onclick="rollPower()">
+        Roll Power
+    </button>
+</section>
+
+
+<section id="blessing-curse" hidden>
+    <h2>Blessing & Curse</h2>
+    <p>Every power comes at a price.</p>
+
+    <div class="result-box">
+        <h4>YOUR BLESSING</h4>
+        <h3 id="blessing-name">???</h3>
+        <p id="blessing-description">Your power awaits.</p>
+    </div>
+
+    <div class="result-box curse-box">
+        <h4>YOUR CURSE</h4>
+        <h3 id="curse-name">???</h3>
+        <p id="curse-description">Your fate awaits.</p>
+    </div>
+
+    <button class="generate" onclick="rollFate()">
+        Tempt Fate
+    </button>
+</section>
+
+
+<section id="hero-match">
+    <h2>Discover Your Inner Hero</h2>
+    <p>Which superhero are you most like?</p>
+
+    <div id="quiz-start">
+        <button class="generate" onclick="startQuiz()">
+            Start Quiz
+        </button>
+    </div>
+
+    <div id="quiz-area" hidden>
+        <div class="progress-bar">
+            <div id="quiz-progress"></div>
+        </div>
+
+        <p id="question-number"></p>
+        <h3 id="question-text"></h3>
+
+        <div id="answer-options"></div>
+    </div>
+
+    <div id="quiz-results" hidden>
+        <h2>Your Hero Matches</h2>
+
+        <div id="hero-results"></div>
+
+        <button class="generate" onclick="startQuiz()">
+            Retake Quiz
+        </button>
+    </div>
+</section>
+
+
+</main>
+
+    <footer>
+        <p>Hero Roulette &copy; 2026</p>
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
