@@ -15,40 +15,154 @@ function showTab(tabId, button) {
 }
 
 
+
+
 const powers = [
-    ["Super Strength", "Possess extraordinary physical strength."],
-    ["Teleportation", "Instantly travel between locations."],
-    ["Telepathy", "Read and communicate through minds."],
-    ["Regeneration", "Rapidly heal from physical injuries."],
-    ["Invisibility", "Become completely invisible."],
-    ["Flight", "Move freely through the air."],
-    ["Pyrokinesis", "Create and manipulate fire."],
-    ["Cryokinesis", "Create and manipulate ice."],
-    ["Super Speed", "Move at extraordinary speeds."],
-    ["Gravity Manipulation", "Control gravitational forces."],
-    ["Time Manipulation", "Alter the flow of time."],
-    ["Shapeshifting", "Change your physical appearance."],
-    ["Elasticity", "Stretch your body beyond normal limits."],
-    ["Technopathy", "Control electronic technology."],
-    ["Weather Manipulation", "Control atmospheric conditions."],
-    ["Intangibility", "Pass through solid objects."],
-    ["Immortality", "Never die from natural causes."],
-    ["Magnetism", "Manipulate magnetic fields."],
-    ["Power Mimicry", "Copy the abilities of others."],
-    ["Reality Manipulation", "Alter the fabric of reality."]
+
+    // COMMON - 30 POWERS
+
+    ["Super Strength", "Possess extraordinary physical strength.", "Common"],
+    ["Flight", "Move freely through the air.", "Common"],
+    ["Elasticity", "Stretch your body beyond normal limits.", "Common"],
+    ["Enhanced Hearing", "Hear sounds from incredible distances.", "Common"],
+    ["Enhanced Vision", "See objects with extraordinary clarity.", "Common"],
+    ["Night Vision", "See clearly in complete darkness.", "Common"],
+    ["Enhanced Smell", "Identify and track individual scents.", "Common"],
+    ["Wall Crawling", "Climb and cling to solid surfaces.", "Common"],
+    ["Super Jumping", "Leap incredible heights and distances.", "Common"],
+    ["Enhanced Reflexes", "React at extraordinary speeds.", "Common"],
+    ["Super Stamina", "Perform physical activities for extended periods.", "Common"],
+    ["Enhanced Durability", "Withstand powerful physical impacts.", "Common"],
+    ["Water Breathing", "Breathe indefinitely underwater.", "Common"],
+    ["Perfect Balance", "Maintain balance on virtually any surface.", "Common"],
+    ["Bone Armor", "Create protective armor from your bones.", "Common"],
+    ["Claw Manifestation", "Extend retractable claws from your hands.", "Common"],
+    ["Quill Projection", "Launch sharp quills from your body.", "Common"],
+    ["Adhesive Secretion", "Produce an extremely sticky substance.", "Common"],
+    ["Acid Spit", "Spit a corrosive liquid.", "Common"],
+    ["Sonic Scream", "Release powerful blasts of sound.", "Common"],
+    ["Camouflage", "Blend into your surroundings.", "Common"],
+    ["Light Generation", "Produce light from your body.", "Common"],
+    ["Enhanced Memory", "Recall information with perfect accuracy.", "Common"],
+    ["Voice Mimicry", "Perfectly imitate any voice you hear.", "Common"],
+    ["Heat Resistance", "Withstand extremely high temperatures.", "Common"],
+    ["Cold Resistance", "Survive extremely low temperatures.", "Common"],
+    ["Poison Immunity", "Remain unaffected by toxins and poisons.", "Common"],
+    ["Sleep Immunity", "Function normally without sleeping.", "Common"],
+    ["Echolocation", "Navigate using reflected sound waves.", "Common"],
+    ["Hair Manipulation", "Control the movement and length of your hair.", "Common"],
+
+    // UNCOMMON - 25 POWERS
+
+    ["Invisibility", "Become completely invisible.", "Uncommon"],
+    ["Pyrokinesis", "Create and manipulate fire.", "Uncommon"],
+    ["Cryokinesis", "Create and manipulate ice.", "Uncommon"],
+    ["Hydrokinesis", "Control and manipulate water.", "Uncommon"],
+    ["Aerokinesis", "Control currents of air.", "Uncommon"],
+    ["Geokinesis", "Manipulate earth and stone.", "Uncommon"],
+    ["Electrokinesis", "Generate and control electricity.", "Uncommon"],
+    ["Plant Manipulation", "Control the growth and movement of plants.", "Uncommon"],
+    ["Animal Communication", "Understand and communicate with animals.", "Uncommon"],
+    ["Size Manipulation", "Increase or decrease your physical size.", "Uncommon"],
+    ["Density Manipulation", "Alter the density of your body.", "Uncommon"],
+    ["Smoke Manipulation", "Create and control clouds of smoke.", "Uncommon"],
+    ["Glass Manipulation", "Shape and control existing glass.", "Uncommon"],
+    ["Sand Manipulation", "Control individual grains and masses of sand.", "Uncommon"],
+    ["Paper Manipulation", "Control paper as if it were alive.", "Uncommon"],
+    ["Bubble Generation", "Create durable bubbles of varying sizes.", "Uncommon"],
+    ["Ink Manipulation", "Control and reshape liquid ink.", "Uncommon"],
+    ["Friction Manipulation", "Increase or decrease friction between surfaces.", "Uncommon"],
+    ["Surface Walking", "Walk across liquids without sinking.", "Uncommon"],
+    ["Energy Blasts", "Project concentrated blasts of energy.", "Uncommon"],
+    ["Force Fields", "Create protective barriers of energy.", "Uncommon"],
+    ["Sound Manipulation", "Control the volume and direction of sound.", "Uncommon"],
+    ["Scent Manipulation", "Create, alter, and erase scents.", "Uncommon"],
+    ["Pain Suppression", "Temporarily suppress physical pain.", "Uncommon"],
+    ["Thread Manipulation", "Generate and control powerful threads.", "Uncommon"],
+
+    // RARE - 20 POWERS
+
+    ["Telepathy", "Read and communicate through minds.", "Rare"],
+    ["Regeneration", "Rapidly heal from physical injuries.", "Rare"],
+    ["Super Speed", "Move at extraordinary speeds.", "Rare"],
+    ["Shapeshifting", "Change your physical appearance.", "Rare"],
+    ["Intangibility", "Pass through solid objects.", "Rare"],
+    ["Telekinesis", "Move objects using your mind.", "Rare"],
+    ["Shadow Manipulation", "Shape shadows into physical constructs.", "Rare"],
+    ["Light Manipulation", "Bend and redirect existing light.", "Rare"],
+    ["Illusion Casting", "Create convincing sensory illusions.", "Rare"],
+    ["Duplication", "Create temporary copies of yourself.", "Rare"],
+    ["Dream Walking", "Enter and explore the dreams of others.", "Rare"],
+    ["Healing Touch", "Heal the physical injuries of others.", "Rare"],
+    ["Emotion Manipulation", "Influence the emotions of nearby people.", "Rare"],
+    ["Momentum Theft", "Absorb motion from moving objects.", "Rare"],
+    ["Kinetic Absorption", "Absorb physical impacts and release their energy.", "Rare"],
+    ["Object Animation", "Temporarily bring ordinary objects to life.", "Rare"],
+    ["Living Ink", "Bring your drawings to life temporarily.", "Rare"],
+    ["Photograph Walking", "Enter locations depicted in photographs.", "Rare"],
+    ["Portal Creation", "Create gateways between nearby locations.", "Rare"],
+    ["Precognition", "Receive brief glimpses of possible futures.", "Rare"],
+
+    // EPIC - 15 POWERS
+
+    ["Teleportation", "Instantly travel between locations.", "Epic"],
+    ["Technopathy", "Control electronic technology.", "Epic"],
+    ["Weather Manipulation", "Control atmospheric conditions.", "Epic"],
+    ["Magnetism", "Manipulate magnetic fields.", "Epic"],
+    ["Pocket Dimension", "Access your own miniature dimension.", "Epic"],
+    ["Matter Transmutation", "Transform materials into other substances.", "Epic"],
+    ["Power Nullification", "Temporarily disable the abilities of others.", "Epic"],
+    ["Memory Manipulation", "Alter, erase, or restore memories.", "Epic"],
+    ["Astral Projection", "Separate your consciousness from your body.", "Epic"],
+    ["Soul Vision", "Perceive souls and supernatural entities.", "Epic"],
+    ["Probability Manipulation", "Influence the likelihood of possible events.", "Epic"],
+    ["Adaptation", "Develop temporary abilities to survive threats.", "Epic"],
+    ["Spatial Manipulation", "Distort the distance between physical objects.", "Epic"],
+    ["Energy Constructs", "Create complex solid objects from energy.", "Epic"],
+    ["Biological Manipulation", "Alter the biological properties of living organisms.", "Epic"],
+
+    // LEGENDARY - 7 POWERS
+
+    ["Gravity Manipulation", "Control gravitational forces.", "Legendary"],
+    ["Immortality", "Never die from natural causes.", "Legendary"],
+    ["Power Mimicry", "Copy the abilities of others.", "Legendary"],
+    ["Resurrection", "Restore life to the recently deceased.", "Legendary"],
+    ["Dimensional Travel", "Travel between alternate dimensions.", "Legendary"],
+    ["Atomic Manipulation", "Rearrange matter at the atomic level.", "Legendary"],
+    ["Power Bestowal", "Grant supernatural abilities to other people.", "Legendary"],
+
+    // MYTHIC - 3 POWERS
+
+    ["Time Manipulation", "Alter the flow of time.", "Mythic"],
+    ["Reality Manipulation", "Alter the fabric of reality.", "Mythic"],
+    ["Causality Manipulation", "Rewrite the relationship between cause and effect.", "Mythic"]
+
 ];
 
     
 let powerRolling = false;
 
+
 function rollPower() {
     if (powerRolling) return;
 
     powerRolling = true;
+
+   const box = document.getElementById("power-roulette");
+
+    if (box) {
+        box.classList.remove(
+            "legendary-jackpot",
+            "mythic-jackpot"
+        );
+    }
+
     let spins = 0;
 
-    const animation = setInterval(() => {
-        const power = powers[Math.floor(Math.random() * powers.length)];
+    document.getElementById("power-rarity").textContent = "";
+
+    const interval = setInterval(() => {
+        const power = rollWeightedPower();
 
         document.getElementById("power-name").textContent = power[0];
         document.getElementById("power-description").textContent = power[1];
@@ -56,9 +170,22 @@ function rollPower() {
         spins++;
 
         if (spins >= 20) {
-            clearInterval(animation);
+            clearInterval(interval);
+
             powerRolling = false;
-	revealResult("power-name");
+
+            const rarity = rarities.find(
+                r => r.name === power[2]
+            );
+
+            if (rarity) {
+                displayRarity("power-rarity", rarity);
+                revealResult("power-name");
+
+                if (typeof jackpotEffect === "function") {
+                    jackpotEffect(rarity);
+                }
+            }
         }
     }, 80);
 }
@@ -461,10 +588,134 @@ function calculateResults() {
 
 
 function revealResult(id) {
-    const box = document.getElementById(id)
-        .closest(".result-box");
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    const box = element.closest(".result-box");
+
+    if (!box) return;
 
     box.classList.remove("reveal");
     void box.offsetWidth;
     box.classList.add("reveal");
 }
+const rarities = [
+    { name: "Common", chance: 40, color: "#9ca3af" },
+    { name: "Uncommon", chance: 30, color: "#22c55e" },
+    { name: "Rare", chance: 17, color: "#3b82f6" },
+    { name: "Epic", chance: 9, color: "#a855f7" },
+    { name: "Legendary", chance: 3, color: "#f59e0b" },
+    { name: "Mythic", chance: 1, color: "#ef4444" }
+];
+
+function rollRarity() {
+    let random = Math.random() * 100;
+
+    for (let rarity of rarities) {
+        random -= rarity.chance;
+
+        if (random < 0) {
+            return rarity;
+        }
+    }
+
+    return rarities[0];
+}
+function displayRarity(id, rarity) {
+    const label = document.getElementById(id);
+
+    label.textContent = rarity.name;
+    label.className = "rarity-label rarity-" +
+        rarity.name.toLowerCase();
+}
+function rollWeightedPower() {
+    const rarity = rollRarity();
+
+    const availablePowers = powers.filter(
+        power => power[2] === rarity.name
+    );
+
+    const pool = availablePowers.length > 0
+        ? availablePowers
+        : powers;
+
+    return pool[Math.floor(Math.random() * pool.length)];
+}
+
+
+
+function jackpotEffect(rarity) {
+    const box = document.getElementById("power-roulette");
+
+    if (!box) return;
+
+    box.classList.remove(
+        "legendary-jackpot",
+        "mythic-jackpot"
+    );
+
+    void box.offsetWidth;
+
+    const name = rarity.name.toLowerCase();
+
+    if (name === "legendary") {
+        box.classList.add("legendary-jackpot");
+    } else if (name === "mythic") {
+        box.classList.add("mythic-jackpot");
+    }
+}
+
+
+curses.push(
+    ["Goose Vendetta", "Every time you use your power, an angry goose appears."],
+    ["Unskippable Advertisement", "You must deliver a thirty-second advertisement before using your power."],
+    ["Wet Socks", "Your socks are permanently damp."],
+    ["Manual Blinking", "You must consciously remember to blink."],
+    ["Villainous Narrator", "An invisible narrator constantly insults your decisions."],
+    ["Microwave Head", "Your head makes a microwave noise whenever you concentrate."],
+    ["Dramatic Entrance", "Every door you enter produces an unnecessarily loud explosion of confetti."],
+    ["Reverse Weekend", "Your powers only work on Mondays."],
+    ["Unfortunate Autograph", "Every person you rescue demands an autograph before leaving."],
+    ["Chicken Mode", "You transform into a chicken for five seconds after using your power."],
+    ["Mandatory Backflip", "You must perform a backflip before activating your ability."],
+    ["Public Thoughts", "Your thoughts appear above your head in speech bubbles."],
+    ["Clown Shoes", "Every pair of shoes you wear transforms into clown shoes."],
+    ["Suspicious Pigeons", "Three pigeons constantly follow and observe you."],
+    ["Bad Connection", "You occasionally freeze in place like a lagging video game character."],
+    ["Wrong Sound Effects", "Everything you do produces inappropriate cartoon sound effects."],
+    ["Grandma's Permission", "You must receive permission from a random grandmother before using your power."],
+    ["Permanent Spoilers", "You instinctively know the ending of every movie you watch."],
+    ["Banana Fingers", "Your fingers temporarily become bananas whenever you get nervous."],
+    ["Unwanted Merchandise", "Every use of your power creates a cheap action figure of yourself."],
+    ["Invisible Chair", "Whenever you attempt to sit down, your chair disappears for one second."],
+    ["Extreme Honesty", "You cannot lie while your powers are active."],
+    ["Awkward Applause", "Invisible people applaud whenever you embarrass yourself."],
+    ["Random Telemarketer", "Your phone rings every time you enter combat."],
+    ["Sentient Costume", "Your clothing constantly criticizes your fashion choices."],
+    ["Reverse Gravity Hair", "Your hair permanently points toward the sky."],
+    ["The Wrong Name", "Nobody can pronounce your superhero name correctly."],
+    ["Permanent Loading Screen", "Your vision displays a loading symbol before your power activates."],
+    ["Pocket Spaghetti", "Every pocket you have contains warm spaghetti."],
+    ["Evil Twin Tuesday", "An obnoxious duplicate of yourself appears every Tuesday."],
+    ["Uncontrollable Jazz", "Jazz music plays whenever you attempt to be intimidating."],
+    ["Dramatic Fainting", "You faint for three seconds whenever someone compliments you."],
+    ["Furniture Nemesis", "Random pieces of furniture actively dislike you."],
+    ["Mandatory Rhyme", "You must speak in rhyme while using your power."],
+    ["The Squeak", "Every step you take sounds like a rubber duck."],
+    ["Unexpected Birthday", "Strangers randomly assume it is your birthday."],
+    ["Emotional Weather", "A tiny raincloud appears above you whenever you feel sad."],
+    ["Infinite Receipt", "Every purchase produces a receipt ten feet long."],
+    ["Delayed Reaction", "Your laughter occurs exactly ten seconds after hearing a joke."],
+    ["Unfortunate Catchphrase", "You shout 'MOMMY, WATCH THIS!' whenever you activate your power."],
+    ["Living Shadow", "Your shadow performs embarrassing dances behind you."],
+    ["Accidental Celebrity", "Random strangers mistake you for a famous person you look nothing like."],
+    ["Mandatory Tutorial", "An invisible voice explains your ability every time you use it."],
+    ["Power Tax", "A random dollar disappears from your wallet whenever you activate your power."],
+    ["Unwanted Sidekick", "An enthusiastic talking squirrel follows you everywhere."],
+    ["The Floor Is Lego", "A Lego brick appears beneath your bare foot once every day."],
+    ["Dramatic Subtitles", "Everything you say appears in enormous floating subtitles."],
+    ["Wrong Direction", "You permanently confuse left and right."],
+    ["The Council of Ducks", "Five judgmental ducks appear whenever you make an important decision."],
+    ["Final Boss Music", "Intense boss music plays whenever you enter a public restroom."]
+);

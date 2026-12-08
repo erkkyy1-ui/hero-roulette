@@ -270,9 +270,79 @@ footer {
         transform: scale(1);
         box-shadow: 0 0 15px #ef4444;
     }
+
 }
 
 .curse-box.reveal {
     animation: curseReveal 0.6s ease-out forwards;
 }
 
+.rarity-label {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.rarity-common {
+    color: #9ca3af;
+}
+
+.rarity-uncommon {
+    color: #22c55e;
+}
+
+.rarity-rare {
+    color: #3b82f6;
+}
+
+.rarity-epic {
+    color: #a855f7;
+    text-shadow: 0 0 10px #a855f7;
+}
+
+.rarity-legendary {
+    color: #f59e0b;
+    text-shadow: 0 0 15px #f59e0b;
+}
+
+.rarity-mythic {
+    color: #ef4444;
+    text-shadow: 0 0 20px #ef4444;
+}
+@keyframes legendaryJackpot {
+    0%, 100% {
+        box-shadow: 0 0 10px #f59e0b;
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 60px 10px #f59e0b;
+        transform: scale(1.025);
+    }
+}
+@keyframes mythicJackpot {
+    0%, 100% {
+        transform: translateX(0);
+        box-shadow: 0 0 15px #ef4444;
+    }
+    20%, 60% {
+        transform: translateX(-6px);
+        box-shadow: 0 0 60px #ef4444;
+    }
+    40%, 80% {
+        transform: translateX(6px);
+        box-shadow: 0 0 80px #ef4444;
+    }
+}
+
+.legendary-jackpot {
+    border: 2px solid #f59e0b !important;
+    animation: legendaryJackpot 0.8s ease-in-out 3 !important;
+}
+.mythic-jackpot {
+    border: 2px solid #ef4444;
+    animation: mythicJackpot 0.4s ease-in-out 5;
+}
