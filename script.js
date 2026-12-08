@@ -170,9 +170,11 @@ function rollPower() {
         spins++;
 
         if (spins >= 20) {
+	discoverPower(power[0]);
             clearInterval(interval);
 
             powerRolling = false;
+		addStat("powers")
 
             const rarity = rarities.find(
                 r => r.name === power[2]
@@ -299,197 +301,384 @@ if (spins === 40) {
 
             clearInterval(animation);
             fateRolling = false;
+		addStat("fate")
         }
     }, 80);
 }
 
 /* HERO MATCH DATABASE */
 
+
+/* COMIC MATCH CHARACTER DATABASE */
+
+/* Trait order:
+Compassion, Justice, Intelligence, Courage,
+Independence, Humor, Ambition, Aggression,
+Discipline, Ego, Loyalty, Morality
+*/
+
 const heroes = [
-    ["Superman", "DC", [10,10,7,10,5,4]],
-    ["Batman", "DC", [6,10,10,9,10,1]],
-    ["Wonder Woman", "DC", [9,10,7,10,7,3]],
-    ["Nightwing", "DC", [9,9,8,9,6,8]],
-    ["The Flash", "DC", [9,8,9,8,4,8]],
-    ["Green Lantern", "DC", [7,8,6,10,8,6]],
-    ["Aquaman", "DC", [7,9,6,9,8,3]],
-    ["Supergirl", "DC", [8,8,6,9,8,5]],
-    ["Green Arrow", "DC", [8,9,7,8,9,7]],
-    ["Black Canary", "DC", [8,8,7,9,8,5]],
-    ["Shazam", "DC", [9,7,4,8,5,10]],
-    ["Martian Manhunter", "DC", [10,9,10,7,4,2]],
-    ["Red Hood", "DC", [4,6,7,9,10,5]],
-    ["Booster Gold", "DC", [6,5,5,7,7,10]],
-    ["Zatanna", "DC", [8,7,9,7,7,6]],
 
-    ["Spider-Man", "Marvel", [10,9,9,9,6,10]],
-    ["Captain America", "Marvel", [9,10,7,10,4,3]],
-    ["Iron Man", "Marvel", [6,7,10,8,9,9]],
-    ["Thor", "Marvel", [8,8,5,10,7,7]],
-    ["Hulk", "Marvel", [6,5,9,8,9,2]],
-    ["Daredevil", "Marvel", [8,10,8,9,9,3]],
-    ["Wolverine", "Marvel", [6,6,5,10,10,3]],
-    ["Deadpool", "Marvel", [4,3,5,9,10,10]],
-    ["Black Widow", "Marvel", [6,7,9,9,9,3]],
-    ["Hawkeye", "Marvel", [8,8,6,9,7,8]],
-    ["Doctor Strange", "Marvel", [6,8,10,8,9,4]],
-    ["Moon Knight", "Marvel", [5,8,6,10,10,2]],
-    ["Black Panther", "Marvel", [8,10,10,9,7,2]],
+    // DC COMICS (35)
 
-    ["Invincible", "Image", [9,8,5,10,6,6]],
-    ["Spawn", "Image", [5,6,6,9,10,1]]
+    ["Superman", "DC", [10,10,7,10,5,4,5,2,9,2,10,10]],
+    ["Batman", "DC", [6,10,10,9,10,1,9,7,10,6,8,9]],
+    ["Wonder Woman", "DC", [9,10,7,10,7,3,7,5,9,4,10,9]],
+    ["Nightwing", "DC", [9,9,8,9,6,8,6,4,8,3,10,9]],
+    ["The Flash (Barry Allen)", "DC", [9,8,9,8,4,8,6,2,7,3,9,9]],
+    ["Green Lantern (Hal Jordan)", "DC", [7,8,6,10,8,6,8,6,6,8,8,8]],
+    ["Aquaman", "DC", [7,9,6,9,8,3,8,7,8,7,9,8]],
+    ["Supergirl", "DC", [8,8,6,9,8,5,6,6,6,4,9,8]],
+    ["Green Arrow", "DC", [8,9,7,8,9,7,7,5,7,6,8,8]],
+    ["Black Canary", "DC", [8,8,7,9,8,5,6,6,9,4,9,9]],
+    ["Shazam", "DC", [9,7,4,8,5,10,4,3,4,3,9,9]],
+    ["Martian Manhunter", "DC", [10,9,10,7,4,2,4,1,10,1,10,10]],
+    ["Red Hood", "DC", [4,6,7,9,10,5,6,10,7,6,7,4]],
+    ["Booster Gold", "DC", [6,5,5,7,7,10,9,3,4,10,7,7]],
+    ["Zatanna", "DC", [8,7,9,7,7,6,7,3,8,5,8,9]],
+    ["John Constantine", "DC", [5,5,10,8,10,8,5,4,5,7,5,4]],
+    ["Swamp Thing", "DC", [8,7,8,8,9,1,3,5,9,1,8,8]],
+    ["Doctor Fate", "DC", [6,9,10,9,7,1,7,3,10,5,8,9]],
+    ["Raven", "DC", [8,7,8,8,9,2,4,3,10,2,9,8]],
+    ["Starfire", "DC", [10,8,5,9,6,7,4,5,6,2,10,9]],
+    ["Cyborg", "DC", [8,8,10,8,6,6,7,4,8,3,9,9]],
+    ["Beast Boy", "DC", [9,7,5,7,4,10,4,3,3,4,10,9]],
+    ["The Joker", "DC", [0,0,9,8,10,10,8,10,3,10,0,0]],
+    ["Lex Luthor", "DC", [2,3,10,7,10,3,10,7,9,10,3,1]],
+    ["Deathstroke", "DC", [2,3,9,10,10,2,8,9,10,8,5,2]],
+    ["Harley Quinn", "DC", [5,3,8,8,9,10,5,9,2,6,7,4]],
+    ["Poison Ivy", "DC", [5,4,9,8,9,3,8,7,7,7,6,3]],
+    ["Catwoman", "DC", [6,5,8,8,10,7,6,4,8,7,6,5]],
+    ["Darkseid", "DC", [0,1,10,10,10,0,10,10,10,10,1,0]],
+    ["Black Adam", "DC", [4,6,7,10,10,1,9,10,8,10,8,3]],
+    ["Bane", "DC", [2,2,9,10,10,2,9,10,10,9,4,2]],
+    ["Riddler", "DC", [2,2,10,5,9,6,9,4,7,10,2,2]],
+    ["Peacemaker", "DC", [4,8,5,9,8,6,7,10,6,8,7,3]],
+    ["Lobo", "DC", [1,1,5,10,10,9,4,10,3,10,2,1]],
+    ["Lois Lane", "DC", [8,9,9,10,10,7,9,4,8,6,9,9]],
+
+    // MARVEL COMICS (35)
+
+    ["Spider-Man", "Marvel", [10,9,9,9,6,10,6,3,7,2,10,10]],
+    ["Captain America", "Marvel", [9,10,7,10,4,3,6,4,10,2,10,10]],
+    ["Iron Man", "Marvel", [6,7,10,8,9,9,10,5,7,10,8,7]],
+    ["Thor", "Marvel", [8,8,5,10,7,7,7,8,6,8,10,8]],
+    ["Hulk", "Marvel", [6,5,9,8,9,2,4,10,2,4,7,6]],
+    ["Daredevil", "Marvel", [8,10,8,9,9,3,7,7,9,4,9,9]],
+    ["Wolverine", "Marvel", [6,6,5,10,10,3,3,10,6,5,9,5]],
+    ["Deadpool", "Marvel", [4,3,5,9,10,10,4,10,1,8,6,3]],
+    ["Black Widow", "Marvel", [6,7,9,9,9,3,6,7,10,4,8,7]],
+    ["Hawkeye", "Marvel", [8,8,6,9,7,8,5,5,8,5,10,8]],
+    ["Doctor Strange", "Marvel", [6,8,10,8,9,4,9,3,9,8,7,8]],
+    ["Moon Knight", "Marvel", [5,8,6,10,10,2,5,10,6,4,8,5]],
+    ["Black Panther", "Marvel", [8,10,10,9,7,2,9,5,10,6,10,9]],
+    ["Mister Fantastic", "Marvel", [7,8,10,8,8,2,10,2,9,7,9,8]],
+    ["Invisible Woman", "Marvel", [10,9,8,9,7,4,6,4,9,2,10,10]],
+    ["Human Torch", "Marvel", [7,7,5,9,7,10,7,6,3,9,9,8]],
+    ["The Thing", "Marvel", [9,8,6,10,6,8,4,7,7,3,10,9]],
+    ["Cyclops", "Marvel", [7,9,8,9,7,2,9,5,10,6,10,8]],
+    ["Jean Grey", "Marvel", [10,9,9,9,6,4,6,3,8,3,10,9]],
+    ["Storm", "Marvel", [9,9,8,10,8,3,7,4,10,5,10,10]],
+    ["Gambit", "Marvel", [6,6,7,9,9,9,6,5,6,7,8,6]],
+    ["Rogue", "Marvel", [8,8,6,9,8,6,5,6,7,4,9,8]],
+    ["Nightcrawler", "Marvel", [10,9,7,9,5,8,4,2,8,1,10,10]],
+    ["Magneto", "Marvel", [4,7,10,10,10,2,10,8,9,9,8,3]],
+    ["Doctor Doom", "Marvel", [2,4,10,10,10,1,10,8,10,10,5,2]],
+    ["Loki", "Marvel", [3,3,10,7,10,9,10,5,6,10,4,3]],
+    ["Thanos", "Marvel", [1,3,10,10,10,1,10,10,10,10,2,0]],
+    ["Venom", "Marvel", [6,6,6,9,9,6,4,10,4,5,8,5]],
+    ["Carnage", "Marvel", [0,0,5,9,10,7,5,10,1,8,0,0]],
+    ["Kingpin", "Marvel", [2,2,9,8,10,1,10,9,10,10,5,1]],
+    ["Green Goblin", "Marvel", [1,1,10,8,10,6,10,10,5,10,2,0]],
+    ["The Punisher", "Marvel", [3,8,7,10,10,1,6,10,10,4,6,2]],
+    ["Silver Surfer", "Marvel", [10,9,9,9,9,1,3,2,10,1,8,10]],
+    ["Squirrel Girl", "Marvel", [10,8,7,9,5,10,4,1,6,1,10,10]],
+    ["J. Jonah Jameson", "Marvel", [5,7,7,7,9,5,8,8,6,9,6,7]],
+
+    // IMAGE COMICS (20)
+
+    ["Invincible", "Image", [9,8,5,10,6,6,6,5,6,3,10,9]],
+    ["Spawn", "Image", [5,6,6,9,10,1,5,9,7,4,7,4]],
+    ["Omni-Man", "Image", [3,3,8,10,10,2,9,10,10,9,7,3]],
+    ["Atom Eve", "Image", [10,9,9,9,8,5,7,3,8,2,10,10]],
+    ["Allen the Alien", "Image", [9,8,6,10,6,9,6,5,7,3,10,9]],
+    ["Robot", "Image", [4,5,10,8,10,1,10,5,10,9,4,3]],
+    ["Rex Splode", "Image", [5,6,5,9,8,9,6,8,3,9,7,6]],
+    ["Monster Girl", "Image", [7,7,7,9,8,4,5,7,7,4,8,8]],
+    ["Battle Beast", "Image", [2,3,6,10,10,1,8,10,10,8,3,3]],
+    ["Thragg", "Image", [0,2,9,10,10,0,10,10,10,10,5,0]],
+    ["The Immortal", "Image", [6,8,7,10,9,2,8,8,8,8,8,7]],
+    ["Cecil Stedman", "Image", [5,7,10,9,10,3,9,4,10,6,8,4]],
+    ["Radiant Black (Nathan)", "Image", [8,7,6,7,6,7,7,3,5,3,9,8]],
+    ["Radiant Black (Marshall)", "Image", [7,7,6,9,8,8,7,5,5,6,9,8]],
+    ["Savage Dragon", "Image", [7,9,6,10,8,6,5,8,7,5,8,8]],
+    ["Witchblade (Sara Pezzini)", "Image", [8,9,8,9,9,3,7,6,8,4,8,8]],
+    ["The Darkness (Jackie Estacado)", "Image", [3,3,7,9,10,5,8,10,6,8,6,2]],
+    ["ShadowHawk", "Image", [6,9,7,9,9,2,6,9,8,4,7,5]],
+    ["Rick Grimes", "Image", [8,8,7,10,8,2,7,8,8,5,10,6]],
+    ["Negan", "Image", [3,3,8,9,10,10,9,10,6,10,6,2]],
+
+    // DARK HORSE COMICS (5)
+
+    ["Hellboy", "Dark Horse", [8,8,6,10,9,8,3,7,7,2,9,9]],
+    ["Abe Sapien", "Dark Horse", [9,8,9,8,7,2,5,2,9,1,10,9]],
+    ["Liz Sherman", "Dark Horse", [7,7,6,8,8,2,4,5,7,2,9,8]],
+    ["The Mask", "Dark Horse", [1,1,5,9,10,10,5,10,0,10,1,0]],
+    ["Black Hammer", "Dark Horse", [9,9,6,10,5,3,5,4,8,2,10,9]],
+
+    // OTHER COMICS (5)
+
+    ["The Tick", "New England Comics", [9,10,3,10,5,10,3,4,5,4,10,10]],
+    ["Homelander", "Dynamite / WildStorm", [0,1,5,7,10,3,10,10,3,10,1,0]],
+    ["Billy Butcher", "Dynamite / WildStorm", [3,5,8,10,10,8,9,10,7,8,7,2]],
+    ["Leonardo", "Mirage / IDW", [9,9,7,9,6,3,7,4,10,4,10,9]],
+    ["Raphael", "Mirage / IDW", [7,7,5,10,9,6,5,10,4,7,10,7]]
+
 ];
+
 
 
 /* HERO MATCH QUESTIONS */
 
+
 const questions = [
     {
-        text: "What motivates you the most?",
+        text: "You are offered your dream job, but it means leaving everyone you know behind. What do you do?",
         answers: [
-            ["Protecting the people I love.", [10,8,5,8,3,4]],
-            ["Making the world a fairer place.", [8,10,6,9,5,3]],
-            ["Becoming the best version of myself.", [5,6,9,8,10,5]],
-            ["Enjoying life on my own terms.", [5,4,5,6,10,10]]
+            ["Take the opportunity immediately.", [4,5,7,9,10,4,10,3,7,8,3,6]],
+            ["Stay close to the people I love.", [10,7,5,5,3,4,4,2,7,2,10,9]],
+            ["Find a compromise that works for everyone.", [9,8,10,7,6,4,7,2,9,3,9,9]],
+            ["Take the risk and see where life goes.", [5,5,5,9,9,8,7,3,3,5,5,7]]
         ]
     },
     {
-        text: "How do you handle stressful situations?",
+        text: "Someone takes credit for your hard work. How do you respond?",
         answers: [
-            ["Stay calm and develop a plan.", [5,7,10,7,8,2]],
-            ["Face the problem head-on.", [6,7,4,10,8,3]],
-            ["Make jokes to lighten the mood.", [7,5,6,7,5,10]],
-            ["Ask someone I trust for help.", [9,6,7,5,2,5]]
+            ["Confront them immediately.", [4,9,5,9,9,3,8,10,4,8,5,6]],
+            ["Gather evidence and expose the truth.", [5,10,10,8,9,2,8,4,10,5,6,9]],
+            ["Laugh it off and move forward.", [7,4,5,6,8,10,4,1,6,2,5,8]],
+            ["Work harder and prove I am better.", [4,5,8,8,10,3,10,5,10,10,4,6]]
         ]
     },
     {
-        text: "Someone betrays your trust. What do you do?",
+        text: "Your closest friend makes a terrible decision. What matters most?",
         answers: [
-            ["Forgive them eventually.", [10,6,5,6,3,4]],
-            ["Give them a chance to explain.", [8,8,9,6,5,3]],
-            ["Cut them out of my life.", [3,6,6,7,10,2]],
-            ["Make sure they regret it.", [2,5,5,9,9,4]]
+            ["Standing beside them regardless.", [9,4,5,8,4,4,4,3,5,2,10,5]],
+            ["Holding them accountable.", [7,10,8,9,8,2,5,5,9,4,8,10]],
+            ["Helping them understand their mistake.", [10,8,9,7,5,5,5,1,9,2,10,10]],
+            ["Letting them deal with the consequences.", [2,6,7,6,10,3,7,3,7,7,2,6]]
         ]
     },
     {
-        text: "What is your ideal weekend?",
+        text: "You suddenly become famous. What do you enjoy most?",
         answers: [
-            ["Spending time with loved ones.", [10,5,4,4,2,7]],
-            ["Working on a personal project.", [5,6,10,5,9,3]],
-            ["Going somewhere adventurous.", [5,5,5,10,8,7]],
-            ["Staying home and doing nothing.", [5,4,5,3,8,5]]
+            ["The attention and recognition.", [4,4,5,7,7,8,9,3,4,10,5,6]],
+            ["The opportunity to help people.", [10,9,6,8,5,4,7,1,8,2,9,10]],
+            ["The influence and opportunities.", [4,5,10,8,9,3,10,4,9,8,5,5]],
+            ["Nothing. I prefer my privacy.", [6,6,7,5,10,3,3,2,8,1,6,8]]
         ]
     },
     {
-        text: "How do you feel about rules?",
+        text: "You are leading a team that is falling apart. What is your first move?",
         answers: [
-            ["Rules exist for a reason.", [7,10,6,6,3,2]],
-            ["Follow them unless they are unjust.", [9,9,8,8,7,4]],
-            ["Rules are more like suggestions.", [5,4,6,8,10,8]],
-            ["I make my own rules.", [3,3,6,9,10,5]]
+            ["Establish clear rules and expectations.", [5,8,9,8,8,2,9,5,10,7,8,8]],
+            ["Listen to everyone's concerns.", [10,8,8,6,4,4,5,1,8,1,10,10]],
+            ["Make a joke to break the tension.", [8,5,5,7,5,10,4,2,3,4,9,8]],
+            ["Take control and make the decisions myself.", [3,5,8,9,10,2,10,8,8,10,4,5]]
         ]
     },
     {
-        text: "What is your greatest strength?",
+        text: "What would your ideal weekend look like?",
         answers: [
-            ["My kindness.", [10,8,5,6,3,5]],
-            ["My intelligence.", [5,6,10,5,8,4]],
-            ["My determination.", [6,8,6,10,9,3]],
-            ["My sense of humor.", [7,5,6,6,5,10]]
+            ["Spending time with friends and family.", [10,6,5,4,3,8,3,1,5,2,10,9]],
+            ["Working on a personal project.", [5,5,9,5,10,3,10,2,10,5,5,8]],
+            ["Going somewhere new without a plan.", [5,4,5,10,9,9,5,3,1,5,5,7]],
+            ["Enjoying complete peace and solitude.", [5,5,7,4,10,2,3,1,8,1,4,8]]
         ]
     },
     {
-        text: "How would your friends describe you?",
+        text: "Someone challenges your opinion in public. What do you do?",
         answers: [
-            ["Reliable and caring.", [10,9,6,7,3,4]],
-            ["Quiet and mysterious.", [5,6,8,7,10,1]],
-            ["Confident and fearless.", [5,6,6,10,9,5]],
-            ["Funny and unpredictable.", [6,4,5,7,8,10]]
+            ["Hear them out and consider their point.", [8,8,9,6,6,3,5,1,10,1,6,9]],
+            ["Debate until I prove my point.", [4,6,10,8,9,3,9,6,8,10,5,6]],
+            ["Turn it into a joke.", [6,4,6,7,8,10,4,2,3,5,5,7]],
+            ["Stand my ground without apologizing.", [3,5,5,9,10,2,8,9,5,9,5,5]]
         ]
     },
     {
-        text: "You witness someone being bullied. What do you do?",
+        text: "What is your greatest personal weakness?",
         answers: [
-            ["Immediately stand up for them.", [10,10,5,10,6,3]],
-            ["Find a safe way to intervene.", [9,9,10,7,5,2]],
-            ["Confront the bully aggressively.", [5,7,4,10,9,2]],
-            ["Distract the bully with humor.", [8,7,8,7,5,10]]
+            ["I care too much about other people.", [10,8,5,6,3,4,4,1,5,1,10,9]],
+            ["I struggle to admit when I am wrong.", [4,5,7,8,9,3,8,6,5,10,5,6]],
+            ["I act before thinking.", [5,5,3,10,8,7,5,9,1,6,6,6]],
+            ["I have difficulty trusting others.", [4,6,8,7,10,2,6,3,9,4,2,7]]
         ]
     },
     {
-        text: "What do you fear the most?",
+        text: "You discover a wallet full of money. What do you do?",
         answers: [
-            ["Losing someone I love.", [10,6,5,6,3,4]],
-            ["Failing my responsibilities.", [8,10,7,8,4,2]],
-            ["Losing my freedom.", [4,5,6,8,10,5]],
-            ["Being forgotten.", [5,4,5,6,7,8]]
+            ["Find its owner immediately.", [10,10,7,6,5,3,3,1,9,1,7,10]],
+            ["Hand it over to someone responsible.", [8,9,6,4,3,3,3,1,8,1,6,10]],
+            ["Consider keeping it if nobody claims it.", [4,4,6,5,8,4,7,2,5,5,4,4]],
+            ["Leave it where it is.", [3,4,5,3,8,2,3,1,4,2,3,6]]
         ]
     },
     {
-        text: "Would you rather work alone or with a team?",
+        text: "What matters most when choosing a career?",
         answers: [
-            ["Always with a team.", [9,8,6,6,1,6]],
-            ["Lead my own team.", [7,9,9,9,6,4]],
-            ["Usually alone.", [4,6,8,8,10,2]],
-            ["Whatever sounds more fun.", [6,4,5,7,7,10]]
+            ["Making a difference.", [10,9,6,8,5,3,7,2,8,2,8,10]],
+            ["Becoming successful and respected.", [4,5,8,7,9,3,10,4,9,10,5,6]],
+            ["Having freedom and independence.", [5,5,6,8,10,7,6,2,5,5,4,7]],
+            ["Providing for the people I love.", [9,7,6,7,5,3,8,2,9,2,10,9]]
         ]
     },
     {
-        text: "How do you respond to failure?",
+        text: "Your plans completely fall apart. How do you react?",
         answers: [
-            ["Learn from it and try again.", [7,8,10,8,6,4]],
-            ["Push myself even harder.", [5,8,6,10,9,2]],
-            ["Laugh it off and move forward.", [6,5,5,7,7,10]],
-            ["Blame myself for a long time.", [8,9,7,5,6,1]]
+            ["Immediately create a new plan.", [5,6,10,8,9,2,9,2,10,5,6,8]],
+            ["Get frustrated and push through.", [4,5,5,9,9,2,8,10,5,7,5,6]],
+            ["Laugh at how ridiculous everything is.", [6,4,5,7,8,10,4,2,3,4,6,7]],
+            ["Ask someone I trust for help.", [8,6,6,5,3,4,5,1,6,1,10,9]]
         ]
     },
     {
-        text: "What matters most when making a difficult decision?",
+        text: "Which compliment would mean the most to you?",
         answers: [
-            ["How it affects other people.", [10,8,6,6,3,3]],
-            ["Whether it is morally right.", [8,10,7,8,5,2]],
-            ["What makes the most logical sense.", [5,6,10,6,8,2]],
-            ["Trusting my instincts.", [5,5,4,10,10,5]]
+            ["You are someone people can depend on.", [9,8,6,7,5,3,5,2,9,1,10,10]],
+            ["You are brilliant.", [4,5,10,6,8,3,9,2,8,8,4,7]],
+            ["You are absolutely fearless.", [5,6,5,10,9,4,8,7,6,8,5,7]],
+            ["You make life more fun.", [8,5,5,6,6,10,4,1,3,3,8,8]]
         ]
     },
     {
-        text: "What would you do with unlimited power?",
+        text: "How do you approach rules?",
         answers: [
-            ["Help as many people as possible.", [10,10,6,9,4,4]],
-            ["Eliminate injustice.", [7,10,7,10,8,1]],
-            ["Discover the secrets of existence.", [5,5,10,7,10,3]],
-            ["Live however I want.", [3,3,5,7,10,9]]
+            ["Rules exist for a reason.", [6,10,7,5,3,2,5,1,10,2,8,9]],
+            ["Question rules that seem unfair.", [8,9,9,8,9,4,6,4,7,4,7,9]],
+            ["Follow them when they benefit me.", [3,3,8,6,10,4,9,3,6,8,3,3]],
+            ["I prefer making my own rules.", [4,4,6,9,10,7,8,7,3,9,4,4]]
         ]
     },
     {
-        text: "How easily do you trust others?",
+        text: "You lose a competition you trained months for. What happens next?",
         answers: [
-            ["Very easily.", [10,6,4,5,2,7]],
-            ["Trust must be earned.", [7,8,8,7,7,3]],
-            ["I rarely trust anyone.", [3,6,9,7,10,1]],
-            ["I trust people until they prove me wrong.", [8,6,5,7,5,8]]
+            ["Train twice as hard.", [4,6,7,9,9,2,10,6,10,7,5,8]],
+            ["Congratulate the winner sincerely.", [10,9,6,6,5,4,5,1,9,1,7,10]],
+            ["Demand a rematch.", [3,5,5,10,9,4,10,10,5,10,4,5]],
+            ["Move on and find something else to enjoy.", [6,5,5,6,9,9,3,1,4,2,6,8]]
+        ]
+    },
+    {
+        text: "What role do you naturally take in a group?",
+        answers: [
+            ["The leader.", [6,7,8,9,8,4,10,5,8,8,8,8]],
+            ["The strategist.", [5,7,10,6,9,2,8,2,10,5,7,8]],
+            ["The comedian.", [7,5,5,7,6,10,4,2,3,5,8,7]],
+            ["The quiet supporter.", [10,7,6,6,4,2,3,1,8,1,10,10]]
+        ]
+    },
+    {
+        text: "Someone who wronged you asks for forgiveness. What do you do?",
+        answers: [
+            ["Forgive them and give them another chance.", [10,7,5,7,5,4,3,1,8,1,8,10]],
+            ["Forgive them but keep my distance.", [7,7,8,6,10,2,5,2,9,3,4,9]],
+            ["Make them earn my forgiveness.", [5,9,7,8,9,2,7,6,8,7,5,7]],
+            ["Refuse. Some things cannot be forgiven.", [2,6,5,7,10,1,6,9,6,9,2,4]]
+        ]
+    },
+    {
+        text: "You have an important deadline tomorrow. How do you spend tonight?",
+        answers: [
+            ["Finish everything ahead of schedule.", [5,6,8,5,9,2,9,1,10,4,6,8]],
+            ["Work through the night if necessary.", [5,6,7,8,9,2,10,3,8,6,6,7]],
+            ["Procrastinate until inspiration hits.", [5,4,6,5,8,9,5,2,1,5,5,6]],
+            ["Get some rest and handle it tomorrow.", [6,5,7,5,7,4,5,1,6,2,6,8]]
+        ]
+    },
+    {
+        text: "What would you do with unlimited wealth?",
+        answers: [
+            ["Help people who need it.", [10,10,7,7,5,3,6,1,8,1,9,10]],
+            ["Build something that changes the world.", [6,7,10,9,9,3,10,3,10,8,6,8]],
+            ["Live comfortably without answering to anyone.", [4,4,6,6,10,6,5,1,4,7,4,6]],
+            ["Make sure my loved ones never struggle.", [10,7,6,7,6,4,7,2,8,2,10,9]]
+        ]
+    },
+    {
+        text: "How do you handle anger?",
+        answers: [
+            ["Keep it under control.", [6,7,8,6,8,2,6,2,10,3,6,9]],
+            ["Express it immediately.", [4,5,4,8,9,3,6,10,2,7,5,5]],
+            ["Use humor to deal with it.", [7,5,6,6,7,10,4,2,5,3,7,8]],
+            ["Distance myself until I feel better.", [6,6,7,5,10,2,4,1,9,2,5,8]]
+        ]
+    },
+    {
+        text: "A stranger is being treated unfairly. What do you do?",
+        answers: [
+            ["Step in immediately.", [10,10,5,10,8,2,5,7,6,3,7,10]],
+            ["Find a safe and effective way to help.", [9,10,10,7,7,2,5,2,10,1,7,10]],
+            ["Comfort them afterward.", [10,7,6,5,4,4,3,1,7,1,8,9]],
+            ["Avoid getting involved.", [2,3,5,2,9,2,4,1,5,3,3,5]]
         ]
     },
     {
         text: "What kind of legacy would you want to leave?",
         answers: [
-            ["Someone who made people feel loved.", [10,8,5,6,3,5]],
-            ["Someone who stood for what was right.", [8,10,7,10,5,2]],
-            ["Someone who changed the world.", [6,8,10,9,9,4]],
-            ["Someone who lived without regrets.", [5,4,5,9,10,10]]
+            ["Someone who made the world better.", [10,10,7,9,5,3,8,2,9,2,9,10]],
+            ["Someone whose achievements were unmatched.", [4,5,10,9,10,2,10,4,10,10,4,6]],
+            ["Someone who lived without regrets.", [6,5,5,9,10,9,6,3,4,5,5,7]],
+            ["Someone who never abandoned their loved ones.", [10,7,5,8,4,3,4,2,8,1,10,9]]
+        ]
+    },
+    {
+        text: "You discover a secret that could damage someone's reputation. What do you do?",
+        answers: [
+            ["Keep it private.", [8,6,7,5,7,2,4,1,9,2,10,9]],
+            ["Reveal it if people deserve the truth.", [6,10,8,9,9,2,6,4,8,4,5,9]],
+            ["Keep it as leverage.", [2,2,9,6,10,3,10,5,8,9,2,1]],
+            ["Speak privately with the person involved.", [10,8,8,7,6,3,4,1,9,1,9,10]]
+        ]
+    },
+    {
+        text: "What scares you the most?",
+        answers: [
+            ["Losing the people I love.", [10,7,5,6,3,3,4,2,6,1,10,9]],
+            ["Being powerless or insignificant.", [3,4,7,6,10,2,10,6,7,10,3,5]],
+            ["Losing my freedom.", [5,5,6,7,10,5,7,5,5,6,4,7]],
+            ["Becoming someone I cannot respect.", [8,10,8,7,7,2,6,2,10,2,7,10]]
+        ]
+    },
+    {
+        text: "How do you make difficult decisions?",
+        answers: [
+            ["Follow my heart.", [10,7,4,8,6,4,5,4,4,2,9,9]],
+            ["Analyze every possible outcome.", [5,7,10,6,9,2,8,1,10,5,6,8]],
+            ["Trust my instincts.", [5,5,5,10,10,5,7,7,4,7,5,6]],
+            ["Consider how everyone will be affected.", [10,9,8,6,4,3,5,1,9,1,10,10]]
+        ]
+    },
+    {
+        text: "At the end of the day, what do you value most?",
+        answers: [
+            ["Love and meaningful relationships.", [10,7,5,6,3,5,4,1,6,1,10,10]],
+            ["Power over my own destiny.", [4,4,8,9,10,3,10,6,8,9,4,5]],
+            ["Truth and justice.", [8,10,9,10,8,2,7,4,10,3,8,10]],
+            ["Freedom and enjoying life.", [6,5,5,8,10,10,5,2,3,4,6,7]]
         ]
     }
 ];
 
 
+
 /* HERO MATCH ENGINE */
 
 let currentQuestion = 0;
-let playerTraits = [0,0,0,0,0,0];
+let playerTraits = Array(12).fill(0);
 
 function startQuiz() {
     currentQuestion = 0;
-    playerTraits = [0,0,0,0,0,0];
+    playerTraits = Array(12).fill(0);
 
     document.getElementById("quiz-start").hidden = true;
     document.getElementById("quiz-results").hidden = true;
@@ -543,6 +732,7 @@ function selectAnswer(traits) {
 }
 
 function calculateResults() {
+	addStat("quizzes")
     const averages = playerTraits.map(
         trait => trait / questions.length
     );
@@ -550,11 +740,11 @@ function calculateResults() {
     const matches = heroes.map(hero => {
         let difference = 0;
 
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < hero[2].length; i++) {
             difference += Math.abs(averages[i] - hero[2][i]);
         }
 
-        const percentage = 100 - (difference / 60 * 100);
+        const percentage = 100 - (difference / (hero[2].length * 10) * 100);
 
         return {
             name: hero[0],
@@ -572,18 +762,46 @@ function calculateResults() {
 
     results.innerHTML = "";
 
-    matches.slice(0, 3).forEach((hero, index) => {
-        results.innerHTML += `
-            <div class="hero-result">
-                <h4>${index === 0 ? "YOUR BEST MATCH" : "#" + (index + 1)}</h4>
-                <h3>${hero.name}</h3>
-                <p>${hero.publisher} Comics</p>
-                <div class="match-percent">
-                    ${Math.round(hero.match)}% Match
+  
+   matches.slice(0, 3).forEach((hero, index) => {
+    const percentage = Math.round(hero.match);
+    const image = getCharacterImage(hero.name);
+
+    results.innerHTML += `
+        <div class="hero-result ${index === 0 ? "best-match" : ""}">
+
+            <h4>${index === 0 ? "YOUR BEST MATCH" : "#" + (index + 1)}</h4>
+
+            <img
+                class="character-portrait"
+                src="${image}.jpg"
+                data-base="${image}"
+                data-attempt="0"
+                alt="${hero.name}"
+                onerror="loadNextImage(this)"
+            >
+
+            <div class="portrait-placeholder" hidden>
+                PORTRAIT COMING SOON
+            </div>
+
+            <h3>${hero.name}</h3>
+            <p>${hero.publisher} Comics</p>
+
+            <div class="match-percent">
+                ${percentage}% Match
+            </div>
+
+            <div class="compatibility-bar">
+                <div class="compatibility-fill"
+                    style="width: ${percentage}%">
                 </div>
             </div>
-        `;
-    });
+
+        </div>
+    `;
+});
+
 }
 
 
@@ -663,6 +881,7 @@ function jackpotEffect(rarity) {
         box.classList.add("legendary-jackpot");
     } else if (name === "mythic") {
         box.classList.add("mythic-jackpot");
+	addStat("mythics")
     }
 }
 
@@ -719,3 +938,226 @@ curses.push(
     ["The Council of Ducks", "Five judgmental ducks appear whenever you make an important decision."],
     ["Final Boss Music", "Intense boss music plays whenever you enter a public restroom."]
 );
+
+function getCharacterImage(name) {
+    return "images/" + name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+}
+
+function loadNextImage(img) {
+    const formats = ["jpg", "jpeg", "png", "webp", "avif"];
+    const next = Number(img.dataset.attempt) + 1;
+
+    if (next < formats.length) {
+        img.dataset.attempt = next;
+        img.src = img.dataset.base + "." + formats[next];
+    } else {
+        img.hidden = true;
+        img.nextElementSibling.hidden = false;
+    }
+}
+function openProfile() {
+updateRank();
+    document.querySelector("dialog").showModal();
+}
+
+function closeProfile() {
+    document.querySelector("dialog").close();
+}
+
+function saveUsername() {
+    const input = document.getElementById("username-input");
+    const username = input.value.trim();
+
+    if (username === "") {
+        return;
+    }
+
+    localStorage.setItem("heroUsername", username);
+
+    document.getElementById("profile-name").textContent = username;
+}
+
+function loadUsername() {
+    const username = localStorage.getItem("heroUsername") || "Player";
+
+    document.getElementById("profile-name").textContent = username;
+}
+
+document.addEventListener("DOMContentLoaded", loadUsername);
+
+const playerStats = JSON.parse(
+    localStorage.getItem("heroStats") || "{}"
+);
+
+function updateStats() {
+    document.getElementById("stat-powers").textContent =
+        playerStats.powers || 0;
+
+    document.getElementById("stat-fate").textContent =
+        playerStats.fate || 0;
+
+    document.getElementById("stat-quizzes").textContent =
+        playerStats.quizzes || 0;
+
+    document.getElementById("stat-mythics").textContent =
+        playerStats.mythics || 0;
+}
+
+function addStat(stat) {
+    playerStats[stat] = (playerStats[stat] || 0) + 1;
+
+    localStorage.setItem(
+        "heroStats",
+        JSON.stringify(playerStats)
+    );
+
+    updateStats();
+}
+
+document.addEventListener("DOMContentLoaded", updateStats);
+
+function openAchievements() {
+    renderAchievements();
+    document.getElementById("profile-window").close();
+    document.getElementById("achievements-window").showModal();
+}
+
+function closeAchievements() {
+    document.getElementById("achievements-window").close();
+    document.getElementById("profile-window").showModal();
+}
+const achievements = [
+    ["⚡", "Origin Story", "Spin your first power", "powers", 1],
+    ["🎲", "Risk Taker", "Complete your first Fate Spin", "fate", 1],
+    ["🦸", "Secret Identity", "Complete Comic Match", "quizzes", 1],
+    ["🔥", "Power Hungry", "Complete 25 Power Spins", "powers", 25],
+    ["💀", "Fate's Favorite", "Complete 25 Fate Spins", "fate", 25],
+    ["👑", "One in a Hundred", "Roll a Mythic power", "mythics", 1],
+    ["🧬", "The Awakening", "Complete 10 Power Spins", "powers", 10],
+    ["💪", "Beyond Human", "Complete 50 Power Spins", "powers", 50],
+    ["🌎", "World Breaker", "Complete 100 Power Spins", "powers", 100],
+    ["🌌", "Cosmic Entity", "Complete 250 Power Spins", "powers", 250],
+    ["♾️", "Unlimited Power", "Complete 500 Power Spins", "powers", 500],
+    ["🍀", "Feeling Lucky", "Complete 10 Fate Spins", "fate", 10],
+    ["😈", "Cursed Soul", "Complete 50 Fate Spins", "fate", 50],
+    ["🎰", "Gambling With Destiny", "Complete 100 Fate Spins", "fate", 100],
+    ["☠️", "Death Defier", "Complete 250 Fate Spins", "fate", 250],
+    ["🎭", "Identity Crisis", "Complete 5 Comic Matches", "quizzes", 5],
+    ["📚", "Comic Enthusiast", "Complete 10 Comic Matches", "quizzes", 10],
+    ["🧠", "Multiversal Mind", "Complete 25 Comic Matches", "quizzes", 25],
+    ["💎", "Lightning Strikes Twice", "Roll 2 Mythic powers", "mythics", 2],
+    ["🔱", "God Among Men", "Roll 5 Mythic powers", "mythics", 5],
+    ["🐐", "Certified Cool Guy", "Be unnecessarily cool.", "creator", 1]
+];
+function renderAchievements() {
+    const list = document.getElementById("achievement-list");
+    let unlocked = 0;
+
+    list.innerHTML = "";
+
+    achievements.forEach(a => {
+      const earned = a[3] === "creator"
+    ? document.getElementById("profile-name").textContent.trim() === "Erkkyy"
+    : (playerStats[a[3]] || 0) >= a[4];
+
+        if (earned) unlocked++;
+
+        list.innerHTML += `
+            <div class="achievement-card ${earned ? "unlocked" : "locked"}">
+                <h3>${a[0]} ${a[1]}</h3>
+                <p>${a[2]}</p>
+                <small>${earned ? "UNLOCKED" : "LOCKED"}</small>
+            </div>
+        `;
+    });
+
+    document.getElementById("achievement-progress").textContent =
+        unlocked + " / " + achievements.length + " Unlocked";
+}
+
+function openCollection() {
+renderCollection();
+    document.getElementById("profile-window").close();
+    document.getElementById("collection-window").showModal();
+}
+
+function closeCollection() {
+    document.getElementById("collection-window").close();
+    document.getElementById("profile-window").showModal();
+}
+
+function updateRank() {
+    const name = document.getElementById("profile-name");
+    const rank = document.getElementById("profile-rank");
+
+    if (name.textContent.trim() === "Erkkyy") {
+        rank.textContent = "🐐 GOAT";
+        rank.style.color = "#fbbf24";
+        rank.style.fontWeight = "bold";
+    } else {
+        rank.textContent = "Rookie";
+        rank.style.color = "";
+        rank.style.fontWeight = "";
+    }
+}
+
+let discoveredPowers = JSON.parse(
+    localStorage.getItem("heroCollection") || "[]"
+);
+
+function discoverPower(name) {
+    if (!discoveredPowers.includes(name)) {
+        discoveredPowers.push(name);
+
+        localStorage.setItem(
+            "heroCollection",
+            JSON.stringify(discoveredPowers)
+        );
+    }
+}
+
+function renderCollection() {
+    const list = document.getElementById("collection-list");
+
+    list.innerHTML = "";
+
+    powers.forEach((power) => {
+        const unlocked = discoveredPowers.includes(power[0]);
+
+        const card = document.createElement("div");
+
+        card.className = unlocked
+            ? "collection-card unlocked"
+            : "collection-card locked";
+
+        card.innerHTML = unlocked
+            ? `<h3>${power[0]}</h3>
+               <p>${power[2]}</p>
+               <small>${power[1]}</small>`
+            : `<h3>🔒 ???</h3>
+               <p>Undiscovered</p>`;
+if (unlocked) {
+    const rarity = rarities.find(
+        r => r.name === power[2]
+    );
+
+    if (rarity) {
+        card.style.borderColor = rarity.color;
+        card.style.boxShadow =
+            `0 0 12px ${rarity.color}44`;
+        card.querySelector("p").style.color =
+            rarity.color;
+    }
+}
+        list.appendChild(card);
+    });
+
+    document.getElementById("collection-progress").textContent =
+        `${discoveredPowers.length} / ${powers.length} Discovered`;
+
+    document.getElementById("collection-fill").style.width =
+        `${discoveredPowers.length / powers.length * 100}%`;
+}
